@@ -17,7 +17,7 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Push an empty commit if the repo has been quiet for 50 days
         run: |
           last=$(git log -1 --format=%ct)

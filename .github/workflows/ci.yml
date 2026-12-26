@@ -1,0 +1,24 @@
+# Checks every pull request and push to main for broken links, missing page
+# basics (title, description, lang, image alt text), invalid JSON-LD, and files
+# named in the sitemap, manifest or service worker that don't exist.
+# Read only: it doesn't deploy anything.
+name: Site check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-site.mjs
